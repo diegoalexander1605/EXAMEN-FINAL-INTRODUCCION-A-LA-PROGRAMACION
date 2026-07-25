@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #111; color: white; }
+        #video-bg { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1; object-fit: cover; opacity: 0.6; }
+        
+        /* Navegación Cruzada */
+        .nav-bar { position: absolute; top: 20px; display: flex; gap: 15px; }
+        .nav-btn { padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-cientifica { background-color: #0d6efd; color: white; }
+        .btn-historial { background-color: #fd7e14; color: white; }
+        .btn-salir { background-color: #dc3545; color: white; }
+        .nav-btn:hover { filter: brightness(1.2); }
+
+        /* Calculadora */
+        .calculadora { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 320px; mt-5; }
+        .pantalla { width: 100%; height: 60px; background: #e9ecef; border: none; border-radius: 8px; font-size: 28px; text-align: right; padding: 10px; margin-bottom: 20px; box-sizing: border-box; color: #333; }
+        .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .btn-calc { padding: 15px; font-size: 20px; border: none; border-radius: 8px; cursor: pointer; background: #f8f9fa; color: #333; font-weight: bold; transition: 0.2s; }
+        .btn-calc:active { transform: scale(0.95); }
+        .btn-op { background: #ffc107; color: #000; }
+        .btn-eq { background: #198754; color: white; grid-column: span 2; }
+        .btn-clear { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="video-bg"><source src="fondo_instrumentos.mp4" type="video/mp4"></video>
+    <audio id="musicaFondo" src="musica_fondo.mp3" autoplay loop></audio>
+    <audio id="sonidoTecla" src="tecla.mp3"></audio>
+
+    <div class="nav-bar">
+        <button class="nav-btn btn-cientifica" onclick="navegar('INDEX6.html')">Ir a Científica</button>
+        <button class="nav-btn btn-historial" onclick="navegar('INDEX7.html')">Ir a Historial</button>
+        <button class="nav-btn btn-salir" onclick="navegar('INDEX4.html')">Salir al Inicio</button>
+    </div>
+
+    <div class="calculadora">
+        <!-- Prohibido teclado: readonly -->
+        <input type="text" id="pantalla" class="pantalla" readonly value="">
+        <div class="botones">
+            <button class="btn-calc btn-clear" onclick="limpiarTodo()">C</button>
+            <button class="btn-calc btn-clear" onclick="borrarUltimo()">CE</button>
+            <button class="btn-calc btn-op" onclick="agregar('/')">/</button>
+            <button class="btn-calc btn-op" onclick="agregar('*')">*</button>
+            
+            <button class="btn-calc" onclick="agregar('7')">7</button>
+            <button class="btn-calc" onclick="agregar('8')">8</button>
+            <button class="btn-calc" onclick="agregar('9')">9</button>
+            <button class="btn-calc btn-op" onclick="agregar('-')">-</button>
+            
+            <button class="btn-calc" onclick="agregar('4')">4</button>
+            <button class="btn-calc" onclick="agregar('5')">5</button>
+            <button class="btn-calc" onclick="agregar('6')">6</button>
+            <button class="btn-calc btn-op" onclick="agregar('+')">+</button>
+            
+            <button class="btn-calc" onclick="agregar('1')">1</button>
+            <button class="btn-calc" onclick="agregar('2')">2</button>
+            <button class="btn-calc" onclick="agregar('3')">3</button>
+            <button class="btn-calc" onclick="agregar('.')">.</button>
+            
+            <button class="btn-calc" style="grid-column: span 2;" onclick="agregar('0')">0</button>
+            <button class="btn-calc btn-eq" onclick="calcular()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const pantalla = document.getElementById('pantalla');
+        const sonidoTecla = document.getElementById('sonidoTecla');
+        
+        // Agregar sonido a todos los botones
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sonidoTecla.currentTime = 0;
+                sonidoTecla.play().catch(()=>{});
+            });
+        });
+
+        function agregar(valor) { pantalla.value += valor; }
+        function limpiarTodo() { pantalla.value = ''; }
+        function borrarUltimo() { pantalla.value = pantalla.value.slice(0, -1); }
+        function navegar(url) { window.location.href = url; }
+
+        function calcular() {
+            try {
+                let operacion = pantalla.value;
+                if(operacion === '') return;
+                let resultado = eval(operacion); // Evalúa la expresión matemática
+                pantalla.value = resultado;
+                
+                // Guardar en Historial (localStorage)
+                guardarEnHistorial(`${operacion} = ${resultado}`);
+            } catch (error) {
+                pantalla.value = 'Error';
+            }
+        }
+
+        function guardarEnHistorial(texto) {
+            let historial = JSON.parse(localStorage.getItem('historialDatos')) || [];
+            historial.push(texto);
+            localStorage.setItem('historialDatos', JSON.stringify(historial));
+        }
+
+        // Intento de autoplay de música (algunos navegadores requieren interacción previa)
+        window.onload = () => { document.getElementById('musicaFondo').play().catch(()=>{}); }
+    </script>
+</body>
+</html>

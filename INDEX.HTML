@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión - Sistema Web</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #254988;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            background-color: #FFFFFF;
+            color: #000000;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #000000;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            color: #000000;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input::placeholder {
+            color: #888888;
+        }
+        input:focus {
+            border-color: #254988;
+            background-color: #fff;
+        }
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.1s;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-ingresar { background-color: #198754; color: white; }
+        .btn-salir { background-color: #dc3545; color: white; }
+        .btn:hover { filter: brightness(1.1); }
+        
+        .links-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .links-container a {
+            color: #254988;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .links-container a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card" id="loginCard">
+        <h2>Página de Inicio</h2>
+
+        <!-- Redirección directa al hacer clic en Ingresar -->
+        <form id="loginForm" onsubmit="event.preventDefault(); ingresarPlataforma();">
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" placeholder="Ej. Dina" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="apellido">Apellido:</label>
+                <input type="text" id="apellido" placeholder="Ej. Boluarte" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña (Teléfono):</label>
+                <input type="password" id="password" placeholder="Ingrese su teléfono" required>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="btn btn-ingresar" id="btnIngresar">Ingresar</button>
+                <button type="button" class="btn btn-salir" onclick="cerrarAplicacion()">Salir</button>
+            </div>
+        </form>
+
+        <div class="links-container">
+            <a href="INDEX3.html">Olvidé contraseña</a>
+            <a href="INDEX2.html">Registrarse</a>
+        </div>
+    </div>
+
+    <script>
+        function ingresarPlataforma() {
+            // Conexión directa asegurada a la plataforma principal
+            window.location.href = "INDEX4.html";
+        }
+
+        function cerrarAplicacion() {
+            if (confirm("¿Está seguro de que desea salir de la aplicación?")) {
+                window.close();
+                document.body.innerHTML = `
+                    <div style="color: white; text-align: center; font-size: 24px; font-weight: bold; margin-top: 20%;">
+                        La aplicación ha sido cerrada correctamente.
+                    </div>`;
+            }
+        }
+    </script>
+</body>
+</html>

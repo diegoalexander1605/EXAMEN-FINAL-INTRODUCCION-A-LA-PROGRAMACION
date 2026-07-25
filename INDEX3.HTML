@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e3c72, #2a5298); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: sans-serif; }
+        .card { background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        input { width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn { width: 100%; padding: 10px; margin-bottom: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn:hover { background: #0056b3; }
+        .btn-volver { background: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Recuperar Contraseña</h2>
+        <p>Ingresa tu correo electrónico:</p>
+        <input type="email" id="correoRecuperacion" placeholder="ejemplo@correo.com">
+        
+        <button class="btn" onclick="enviarCodigo('SMS')">Enviar mensaje de texto</button>
+        <button class="btn" onclick="enviarCodigo('Correo')">Enviar correo de recuperación</button>
+        <button class="btn btn-volver" onclick="window.location.href='index.html'">Volver al Inicio</button>
+    </div>
+
+    <script>
+        function enviarCodigo(metodo) {
+            const correo = document.getElementById('correoRecuperacion').value.trim().toLowerCase();
+            if (correo === "") {
+                alert("Por favor, ingrese un correo válido.");
+                return;
+            }
+            // La instrucción pide mostrar el aviso fijo '1234'
+            alert("1234");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #111; color: white; }
+        #video-bg { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1; object-fit: cover; opacity: 0.6; }
+        
+        .nav-bar { position: absolute; top: 20px; display: flex; gap: 15px; }
+        .nav-btn { padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-basica { background-color: #20c997; color: white; }
+        .btn-historial { background-color: #fd7e14; color: white; }
+        .btn-salir { background-color: #dc3545; color: white; }
+
+        .calculadora { background: #222; padding: 25px; border-radius: 10px; border: 2px solid #555; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 450px; }
+        
+        /* Marca comercial inventada */
+        .marca { text-align: center; font-size: 14px; color: #aaa; margin-bottom: 10px; font-weight: bold; letter-spacing: 2px; }
+        
+        .pantalla { width: 100%; height: 60px; background: #cceabb; border: none; border-radius: 5px; font-size: 24px; text-align: right; padding: 10px; margin-bottom: 20px; box-sizing: border-box; color: #111; font-family: monospace; }
+        .botones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .btn-calc { padding: 12px 5px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; background: #444; color: white; font-weight: bold; transition: 0.2s; }
+        .btn-calc:active { background: #666; }
+        .btn-op { background: #ff9800; color: #000; }
+        .btn-func { background: #5a5a5a; color: #0df; font-size: 14px; }
+        .btn-eq { background: #198754; color: white; }
+        .btn-clear { background: #d32f2f; color: white; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="video-bg"><source src="fondo_instrumentos.mp4" type="video/mp4"></video>
+    <audio id="musicaFondo" src="musica_fondo.mp3" autoplay loop></audio>
+    <audio id="sonidoTecla" src="tecla.mp3"></audio>
+
+    <div class="nav-bar">
+        <button class="nav-btn btn-basica" onclick="navegar('INDEX5.html')">Ir a Básica</button>
+        <button class="nav-btn btn-historial" onclick="navegar('INDEX7.html')">Ir a Historial</button>
+        <button class="nav-btn btn-salir" onclick="navegar('INDEX4.html')">Salir al Inicio</button>
+    </div>
+
+    <div class="calculadora">
+        <div class="marca">CALCMAX PRO 9000</div>
+        <input type="text" id="pantalla" class="pantalla" readonly value="">
+        <div class="botones">
+            <!-- Funciones Científicas y Básicas -->
+            <button class="btn-calc btn-func" onclick="calcMath('sin')">sin</button>
+            <button class="btn-calc btn-func" onclick="calcMath('cos')">cos</button>
+            <button class="btn-calc btn-func" onclick="calcMath('tan')">tan</button>
+            <button class="btn-calc btn-clear" onclick="limpiarTodo()">C</button>
+            <button class="btn-calc btn-clear" onclick="borrarUltimo()">CE</button>
+
+            <button class="btn-calc btn-func" onclick="calcMath('asin')">asin</button>
+            <button class="btn-calc btn-func" onclick="calcMath('acos')">acos</button>
+            <button class="btn-calc btn-func" onclick="calcMath('atan')">atan</button>
+            <button class="btn-calc btn-op" onclick="agregar('(')">(</button>
+            <button class="btn-calc btn-op" onclick="agregar(')')">)</button>
+
+            <button class="btn-calc btn-func" onclick="calcMath('log')">log</button>
+            <button class="btn-calc btn-func" onclick="calcMath('ln')">ln</button>
+            <button class="btn-calc btn-func" onclick="calcMath('sqrt')">√</button>
+            <button class="btn-calc btn-func" onclick="agregar('**')">x^y</button>
+            <button class="btn-calc btn-op" onclick="agregar('/')">/</button>
+
+            <button class="btn-calc btn-func" onclick="agregar('**2')">x²</button>
+            <button class="btn-calc" onclick="agregar('7')">7</button>
+            <button class="btn-calc" onclick="agregar('8')">8</button>
+            <button class="btn-calc" onclick="agregar('9')">9</button>
+            <button class="btn-calc btn-op" onclick="agregar('*')">*</button>
+
+            <button class="btn-calc btn-func" onclick="agregar('3.14159')">π</button>
+            <button class="btn-calc" onclick="agregar('4')">4</button>
+            <button class="btn-calc" onclick="agregar('5')">5</button>
+            <button class="btn-calc" onclick="agregar('6')">6</button>
+            <button class="btn-calc btn-op" onclick="agregar('-')">-</button>
+
+            <button class="btn-calc btn-func" onclick="agregar('2.71828')">e</button>
+            <button class="btn-calc" onclick="agregar('1')">1</button>
+            <button class="btn-calc" onclick="agregar('2')">2</button>
+            <button class="btn-calc" onclick="agregar('3')">3</button>
+            <button class="btn-calc btn-op" onclick="agregar('+')">+</button>
+
+            <button class="btn-calc btn-func" onclick="agregar('%')">%</button>
+            <button class="btn-calc" onclick="agregar('0')">0</button>
+            <button class="btn-calc" onclick="agregar('.')">.</button>
+            <button class="btn-calc btn-func" onclick="calcMath('rootn')">ⁿ√x</button>
+            <button class="btn-calc btn-eq" onclick="calcular()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const pantalla = document.getElementById('pantalla');
+        const sonidoTecla = document.getElementById('sonidoTecla');
+        let funcPendiente = ''; // Para operaciones especiales
+
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sonidoTecla.currentTime = 0;
+                sonidoTecla.play().catch(()=>{});
+            });
+        });
+
+        function agregar(valor) { pantalla.value += valor; }
+        function limpiarTodo() { pantalla.value = ''; funcPendiente = ''; }
+        function borrarUltimo() { pantalla.value = pantalla.value.slice(0, -1); }
+        function navegar(url) { window.location.href = url; }
+
+        function calcMath(tipo) {
+            let val = parseFloat(pantalla.value);
+            if (isNaN(val) && tipo !== 'rootn') return;
+            let res = 0;
+            let operacionStr = '';
+
+            switch(tipo) {
+                case 'sin': res = Math.sin(val); operacionStr = `sin(${val})`; break;
+                case 'cos': res = Math.cos(val); operacionStr = `cos(${val})`; break;
+                case 'tan': res = Math.tan(val); operacionStr = `tan(${val})`; break;
+                case 'asin': res = Math.asin(val); operacionStr = `asin(${val})`; break;
+                case 'acos': res = Math.acos(val); operacionStr = `acos(${val})`; break;
+                case 'atan': res = Math.atan(val); operacionStr = `atan(${val})`; break;
+                case 'log': res = Math.log10(val); operacionStr = `log(${val})`; break;
+                case 'ln': res = Math.log(val); operacionStr = `ln(${val})`; break;
+                case 'sqrt': res = Math.sqrt(val); operacionStr = `√(${val})`; break;
+                case 'rootn': 
+                    alert("Ingrese el número base, presione x^y, luego abra paréntesis, escriba 1/n y cierre paréntesis. Ej: 8**(1/3)");
+                    return;
+            }
+            
+            pantalla.value = res;
+            guardarEnHistorial(`${operacionStr} = ${res}`);
+        }
+
+        function calcular() {
+            try {
+                let operacion = pantalla.value;
+                if(operacion === '') return;
+                
+                // Convertir % a /100 para eval
+                let opEval = operacion.replace(/%/g, '/100');
+                let resultado = eval(opEval);
+                
+                pantalla.value = resultado;
+                guardarEnHistorial(`${operacion} = ${resultado}`);
+            } catch (error) {
+                pantalla.value = 'Error';
+            }
+        }
+
+        function guardarEnHistorial(texto) {
+            let historial = JSON.parse(localStorage.getItem('historialDatos')) || [];
+            historial.push(texto);
+            localStorage.setItem('historialDatos', JSON.stringify(historial));
+        }
+
+        window.onload = () => { document.getElementById('musicaFondo').play().catch(()=>{}); }
+    </script>
+</body>
+</html>

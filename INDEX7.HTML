@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Cálculos</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #111; color: white; }
+        #video-bg { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1; object-fit: cover; opacity: 0.6; }
+        
+        .nav-bar { position: absolute; top: 20px; display: flex; gap: 15px; }
+        .nav-btn { padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-basica { background-color: #20c997; color: white; }
+        .btn-cientifica { background-color: #0d6efd; color: white; }
+        .btn-salir { background-color: #dc3545; color: white; }
+
+        .historial-container { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.2); width: 80%; max-width: 600px; height: 60%; display: flex; flex-direction: column; }
+        h2 { text-align: center; margin-top: 0; color: #fd7e14; }
+        
+        .lista-calculos { flex: 1; background: #fff; color: #000; border-radius: 8px; padding: 15px; overflow-y: auto; font-family: monospace; font-size: 18px; margin-bottom: 20px; }
+        .lista-calculos div { border-bottom: 1px solid #ccc; padding: 8px 0; }
+        .lista-calculos div:last-child { border-bottom: none; }
+
+        .btn-limpiar { padding: 15px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; background: #ffc107; color: #000; font-weight: bold; width: 100%; }
+        .btn-limpiar:hover { background: #e0a800; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="video-bg"><source src="fondo_instrumentos.mp4" type="video/mp4"></video>
+    <audio id="musicaFondo" src="musica_fondo.mp3" autoplay loop></audio>
+    <audio id="sonidoTecla" src="tecla.mp3"></audio>
+
+    <div class="nav-bar">
+        <button class="nav-btn btn-basica" onclick="navegar('INDEX5.html')">Ir a Básica</button>
+        <button class="nav-btn btn-cientifica" onclick="navegar('INDEX6.html')">Ir a Científica</button>
+        <button class="nav-btn btn-salir" onclick="navegar('INDEX4.html')">Salir al Inicio</button>
+    </div>
+
+    <div class="historial-container">
+        <h2>Registro de Operaciones</h2>
+        <div class="lista-calculos" id="listaCalculos">
+            <!-- Aquí se cargarán los datos de localStorage -->
+        </div>
+        <button class="btn-limpiar" onclick="limpiarHistorial()">Limpiar Historial</button>
+    </div>
+
+    <script>
+        const sonidoTecla = document.getElementById('sonidoTecla');
+        
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sonidoTecla.currentTime = 0;
+                sonidoTecla.play().catch(()=>{});
+            });
+        });
+
+        function navegar(url) { window.location.href = url; }
+
+        function cargarHistorial() {
+            const contenedor = document.getElementById('listaCalculos');
+            const historial = JSON.parse(localStorage.getItem('historialDatos')) || [];
+            
+            if (historial.length === 0) {
+                contenedor.innerHTML = '<div style="color: #666; text-align:center;">No hay cálculos registrados.</div>';
+                return;
+            }
+
+            contenedor.innerHTML = '';
+            // Mostrar del más reciente al más antiguo
+            historial.slice().reverse().forEach(calc => {
+                let div = document.createElement('div');
+                div.textContent = calc;
+                contenedor.appendChild(div);
+            });
+        }
+
+        function limpiarHistorial() {
+            if(confirm("¿Estás seguro de borrar todos los registros?")) {
+                localStorage.removeItem('historialDatos');
+                cargarHistorial();
+            }
+        }
+
+        // Ejecutar funciones al iniciar la página
+        window.onload = () => { 
+            cargarHistorial();
+            document.getElementById('musicaFondo').play().catch(()=>{}); 
+        };
+    </script>
+</body>
+</html>

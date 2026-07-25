@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e3c72, #2a5298); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: sans-serif; }
+        .card { background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h2 { text-align: center; margin-bottom: 20px; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn { width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        .btn-volver { background: #6c757d; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Registro Simulado</h2>
+        <form>
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" id="regNombre" oninput="verificarUsuarioFijo()">
+            </div>
+            <div class="form-group">
+                <label>Apellido:</label>
+                <input type="text" id="regApellido" oninput="verificarUsuarioFijo()">
+            </div>
+            <div class="form-group">
+                <label>Correo:</label>
+                <input type="email" id="regCorreo">
+            </div>
+            <div class="form-group">
+                <label>Teléfono:</label>
+                <input type="text" id="regTelefono">
+            </div>
+            <div class="form-group">
+                <label>Fecha de Nacimiento:</label>
+                <!-- onkeydown="return false" impide escribir con el teclado, forzando el uso del calendario -->
+                <input type="date" id="regFecha" onkeydown="return false" required>
+            </div>
+            <div class="form-group">
+                <label>Sexo:</label>
+                <select id="regSexo">
+                    <option value="">Seleccione...</option>
+                    <option value="Hombre">Hombre</option>
+                    <option value="Mujer">Mujer</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+            <button type="button" class="btn" onclick="alert('Registro simulado exitoso')">Simular Registro</button>
+            <button type="button" class="btn btn-volver" onclick="window.location.href='index.html'">Volver al Inicio</button>
+        </form>
+    </div>
+
+    <script>
+        function verificarUsuarioFijo() {
+            const nom = document.getElementById('regNombre').value.trim().toLowerCase();
+            const ape = document.getElementById('regApellido').value.trim().toLowerCase();
+            const fechaInput = document.getElementById('regFecha');
+            const sexoInput = document.getElementById('regSexo');
+
+            if (nom === "dina" && ape === "boluarte") {
+                fechaInput.value = "2000-02-01"; // 1 de Febrero 2000
+                sexoInput.value = "Mujer";
+            } else if (nom === "pedro" && ape === "castillo") {
+                fechaInput.value = "2000-01-01"; // 1 de Enero 2000
+                sexoInput.value = "Hombre";
+            }
+        }
+    </script>
+</body>
+</html>
